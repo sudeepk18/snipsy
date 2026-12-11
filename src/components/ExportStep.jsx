@@ -7,8 +7,8 @@ function ChatPreview({ url }) {
   return (
     <figure className="mt-5 overflow-hidden rounded-2xl border-[2.5px] border-ink">
       <div className="flex items-center gap-3 bg-[#008069] px-4 py-2.5 text-white">
-        <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-sun font-extrabold text-ink">
-          p.
+        <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-pink font-extrabold text-ink">
+          s.
         </span>
         <div>
           <p className="leading-tight font-bold">Group chat</p>

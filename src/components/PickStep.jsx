@@ -1,11 +1,5 @@
 import { useRef, useState } from 'react';
-import { Upload } from 'lucide-react';
-
-const TILES = [
-  { label: 'GIF', color: 'bg-sun', tilt: '-14deg', pos: '-translate-x-10 translate-y-1' },
-  { label: 'MOV', color: 'bg-sky', tilt: '12deg', pos: 'translate-x-10 translate-y-1' },
-  { label: 'MP4', color: 'bg-pink', tilt: '-2deg', pos: '-translate-y-1' },
-];
+import { ClipboardPaste, Film, Upload } from 'lucide-react';
 
 export default function PickStep({ busy, onFile, onLink }) {
   const [over, setOver] = useState(false);
@@ -63,16 +57,15 @@ export default function PickStep({ busy, onFile, onLink }) {
           over ? 'is-over scale-[1.02] border-solid border-pink bg-pink/15' : 'border-ink/45 bg-paper-2'
         }`}
       >
-        <div className="relative mb-5 h-20 w-40" aria-hidden="true">
-          {TILES.map((t) => (
-            <span
-              key={t.label}
-              className={`tile absolute inset-x-0 mx-auto grid h-16 w-14 place-items-center rounded-xl border-[2.5px] border-ink text-sm font-extrabold shadow-[3px_3px_0_0_var(--color-ink)] ${t.color} ${t.pos}`}
-              style={{ '--tilt': t.tilt }}
-            >
-              {t.label}
+        <div className="relative mb-5" aria-hidden="true">
+          <span className="tile block rounded-md bg-paper p-2 pb-6 shadow-[4px_4px_0_0_var(--color-ink)] ring-[2.5px] ring-ink" style={{ '--tilt': '-5deg' }}>
+            <span className="grid h-16 w-24 place-items-center rounded-sm bg-[repeating-linear-gradient(135deg,var(--color-sky)_0_10px,#6fd0f3_10px_20px)] text-ink">
+              <Film size={30} strokeWidth={2.25} />
             </span>
-          ))}
+          </span>
+          <span className="tile absolute -top-3 -right-8 rounded-md border-2 border-ink bg-sun px-2 py-0.5 text-xs font-extrabold text-ink" style={{ '--tilt': '10deg' }}>
+            GIF · MP4 · MOV
+          </span>
         </div>
         <button
           type="button"
@@ -82,7 +75,7 @@ export default function PickStep({ busy, onFile, onLink }) {
           aria-describedby="drop-hint"
         >
           <Upload size={20} strokeWidth={2.5} aria-hidden="true" />
-          Choose a video or GIF
+          Pick a video or GIF
         </button>
         <input
           ref={input}
@@ -96,7 +89,7 @@ export default function PickStep({ busy, onFile, onLink }) {
           }}
         />
         <p id="drop-hint" className="mt-3 text-sm text-stone">
-          {over ? 'Let go to drop it in.' : 'or drop it here. MP4, MOV, WebM or GIF, up to 20 MB.'}
+          {over ? 'Let go to drop it in.' : '…or drag it in. MP4, MOV, WebM or GIF up to 20 MB.'}
         </p>
       </div>
 
@@ -108,7 +101,7 @@ export default function PickStep({ busy, onFile, onLink }) {
 
       <form onSubmit={submit}>
         <label htmlFor="clip-link" className="font-bold">
-          Paste a link
+          Got a link?
         </label>
         <div className="field mt-2 flex items-center gap-2 rounded-full border-[2.5px] border-ink bg-paper py-1 pr-1 pl-5">
           <input
@@ -124,11 +117,12 @@ export default function PickStep({ busy, onFile, onLink }) {
             className="min-h-11 min-w-0 flex-1 bg-transparent placeholder:text-stone/70"
           />
           <button type="submit" disabled={busy} className="btn btn-paper shrink-0 px-4 shadow-none!">
+            <ClipboardPaste size={16} strokeWidth={2.5} aria-hidden="true" />
             Paste
           </button>
         </div>
         <p id="link-help" className="mt-2 text-sm text-stone">
-          Works with X (Twitter), Giphy, Tenor and direct file links.
+          X (Twitter), Giphy, Tenor and direct file links all work.
         </p>
         {clipError && (
           <p role="alert" className="mt-2 text-sm font-semibold text-[#b0124f]">

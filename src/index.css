@@ -115,27 +115,35 @@ body {
 .dropzone.is-over .tile { animation: wiggle 520ms ease-in-out; }
 .pop { animation: pop-in 520ms var(--ease-spring) both; animation-delay: var(--d, 0ms); }
 
-/* Peeled badge: the circle is cut along a diagonal and the cut piece is folded back */
-.peel {
-  filter: drop-shadow(3px 3px 0 var(--color-ink));
-}
-.peel-face,
-.peel-flap {
+/* Masking tape with torn ends */
+.tape {
   position: absolute;
-  inset: 0;
-  border: 2.5px solid var(--color-ink);
-  border-radius: 9999px;
+  height: 1.75rem;
+  width: 6.5rem;
+  background: rgb(255 210 63 / 0.78);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  clip-path: polygon(0 0, 4% 15%, 0 30%, 4% 45%, 0 60%, 4% 75%, 0 90%, 3% 100%, 97% 100%, 100% 85%, 96% 70%, 100% 55%, 96% 40%, 100% 25%, 96% 10%, 100% 0);
 }
-.peel-face {
-  background: var(--color-pink);
-  mask-image: linear-gradient(135deg, #000 76%, transparent 76%);
+.tape-sky { background: rgb(76 195 240 / 0.75); }
+.tape-pink { background: rgb(255 90 158 / 0.7); }
+
+/* Starburst stamp: an ink burst behind a coloured one gives the outline */
+.burst {
+  clip-path: polygon(50.0% 0.0%, 60.6% 10.4%, 75.0% 6.7%, 79.0% 21.0%, 93.3% 25.0%, 89.6% 39.4%, 100.0% 50.0%, 89.6% 60.6%, 93.3% 75.0%, 79.0% 79.0%, 75.0% 93.3%, 60.6% 89.6%, 50.0% 100.0%, 39.4% 89.6%, 25.0% 93.3%, 21.0% 79.0%, 6.7% 75.0%, 10.4% 60.6%, 0.0% 50.0%, 10.4% 39.4%, 6.7% 25.0%, 21.0% 21.0%, 25.0% 6.7%, 39.4% 10.4%);
 }
-.peel-flap {
-  background: linear-gradient(135deg, #fff3f8, #ffc2db);
-  mask-image: linear-gradient(135deg, transparent 76%, #000 76%);
-  transform-origin: 76% 76%;
-  rotate: 180deg;
+
+/* Sticky notes straighten when hovered or open */
+.note {
+  rotate: var(--tilt, 0deg);
+  transition: rotate 260ms var(--ease-spring), translate 260ms var(--ease-spring);
 }
+.note:hover,
+.note[open] {
+  rotate: 0deg;
+  translate: 0 -2px;
+}
+.note summary::-webkit-details-marker { display: none; }
+.note[open] .chev { rotate: 180deg; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileVideo, LoaderCircle } from 'lucide-react';
-import PeelBadge from './PeelBadge.jsx';
 import StepTitle from './StepTitle.jsx';
 import PickStep from './PickStep.jsx';
 import TrimTimeline from './TrimTimeline.jsx';
@@ -197,11 +196,12 @@ export default function ToolCard() {
   const aspect = source ? source.width / source.height : 1;
 
   return (
-    <div className="surface relative rounded-[24px] border-[2.5px] border-ink bg-paper p-5 text-ink shadow-[6px_6px_0_0_rgb(0_0_0/0.3)] sm:p-7">
-      <PeelBadge />
+    <div className="surface relative rounded-[24px] border-[2.5px] border-ink bg-paper p-5 pt-7 text-ink shadow-[8px_8px_0_0_rgb(0_0_0/0.3)] sm:p-8 sm:pt-9">
+      <span aria-hidden="true" className="tape -top-3 left-8 -rotate-6" />
+      <span aria-hidden="true" className="tape tape-sky -top-3 right-8 rotate-[5deg]" />
       <h2 className="sr-only">Make a sticker</h2>
 
-      <StepTitle n={1}>Pick a clip</StepTitle>
+      <StepTitle n={1}>Grab a clip</StepTitle>
       {source ? (
         <div className="mt-3 flex items-center gap-3 rounded-2xl border-2 border-ink/15 bg-paper-2 p-3">
           <FileVideo className="shrink-0 text-stone" aria-hidden="true" />
@@ -237,7 +237,7 @@ export default function ToolCard() {
         <>
           <section className="mt-8" aria-labelledby="step-trim">
             <StepTitle ref={trimTitleRef} n={2}>
-              <span id="step-trim">Trim</span>
+              <span id="step-trim">Snip</span>
             </StepTitle>
             <FramePreview
               key={source.previewUrl}
@@ -263,14 +263,14 @@ export default function ToolCard() {
 
           <section className="mt-8" aria-labelledby="step-frame">
             <StepTitle n={3}>
-              <span id="step-frame">Frame</span>
+              <span id="step-frame">Square it</span>
             </StepTitle>
             <FrameControls frame={frame} aspect={aspect} onFrame={changeFrame} />
           </section>
 
           <section className="mt-8" aria-labelledby="step-export">
             <StepTitle n={4}>
-              <span id="step-export">Export</span>
+              <span id="step-export">Send it</span>
             </StepTitle>
             <ExportStep
               onMake={make}
