@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLink, checkFile, fileExt, MAX_FILE_BYTES } from './source.js';
+import { parseLink, checkFile, fileExt, pickXVideoUrl, MAX_FILE_BYTES } from './source.js';
 
 test('parseLink: X / Twitter posts', () => {
   assert.deepEqual(parseLink('https://x.com/user/status/123456?s=20'), { kind: 'x', id: '123456' });
@@ -31,4 +31,12 @@ test('checkFile: type, extension fallback and size', () => {
   assert.ok(checkFile({ size: 10, type: 'image/png' }, 'a.png').error);
   assert.ok(checkFile({ size: MAX_FILE_BYTES + 1, type: 'image/gif' }, 'a.gif').error);
   assert.equal(fileExt('', 'https://h/x.webm?y=1'), 'webm');
+});
+
+test('pickXVideoUrl: smallest mp4 with short side >= 512, with fallbacks', () => {
+  const v = (dims, bitrate, type = 'video/mp4') => ({ url: `https://video.twimg.com/a/vid/${dims}/x.mp4`, bitrate, content_type: type });
+  const variants = [v('1920x1080', 10e6), v('480x270', 2e5), v('pl', 0, 'application/x-mpegURL'), v('1280x720', 2e6), v('640x360', 8e5)];
+  assert.equal(pickXVideoUrl({ url: 'default', variants }), variants[3].url);
+  assert.equal(pickXVideoUrl({ url: 'default', variants: [v('480x270', 2e5), v('320x320', 1e5)] }), 'https://video.twimg.com/a/vid/480x270/x.mp4');
+  assert.equal(pickXVideoUrl({ url: 'default' }), 'default');
 });

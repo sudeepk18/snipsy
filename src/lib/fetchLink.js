@@ -1,4 +1,4 @@
-import { MAX_FILE_BYTES, formatBytes, parseLink } from './source.js';
+import { MAX_FILE_BYTES, formatBytes, parseLink, pickXVideoUrl } from './source.js';
 
 // X posts: the public FxTwitter API returns the video URL with CORS enabled.
 async function resolveX(id) {
@@ -12,8 +12,7 @@ async function resolveX(id) {
   if (!res.ok) throw new Error(`X didn’t answer (error ${res.status}). Try again in a minute.`);
   const video = (await res.json()).tweet?.media?.videos?.[0];
   if (!video?.url) throw new Error('That post has no video or GIF in it.');
-  // shortcut: takes the default (highest) quality; pick a smaller variant if 20 MB becomes a common error.
-  return { url: video.url, name: `x-${id}.mp4` };
+  return { url: pickXVideoUrl(video), name: `x-${id}.mp4` };
 }
 
 export async function fetchLink(text) {
@@ -27,7 +26,8 @@ export async function fetchLink(text) {
 
   let res;
   try {
-    res = await fetch(url);
+    // video.twimg.com answers 403 to requests with a foreign Referer.
+    res = await fetch(url, { referrerPolicy: 'no-referrer' });
   } catch {
     throw new Error('That site won’t let other pages download its files. Save the clip to your device and drop it in instead.');
   }

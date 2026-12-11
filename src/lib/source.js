@@ -70,3 +70,15 @@ export function parseLink(text) {
 
   return { kind: 'direct', url: u.href };
 }
+
+// Smallest MP4 that still covers a 512px sticker; avoids pulling 1080p files toward the 20 MB limit.
+export function pickXVideoUrl(video) {
+  const mp4s = (video.variants ?? [])
+    .filter((v) => v.content_type === 'video/mp4' && v.url)
+    .sort((a, b) => (a.bitrate ?? 0) - (b.bitrate ?? 0));
+  const shortSide = (u) => {
+    const m = u.match(/\/(\d+)x(\d+)\//);
+    return m ? Math.min(+m[1], +m[2]) : 0;
+  };
+  return (mp4s.find((v) => shortSide(v.url) >= 512) ?? mp4s.at(-1))?.url ?? video.url;
+}
